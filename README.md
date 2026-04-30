@@ -2,6 +2,8 @@
 
 A Pyxel-powered top-down Doom-like MVP built from an Ouroboros/OpenCode specification-first workflow.
 
+This project is part of the Indie School 2026 programming class held in Daejeon, South Korea.
+
 The game is intentionally small: one room, keyboard 8-direction movement, arrow-key 8-direction shooting, three enemy archetypes, YAML-authored level data, switch/exit clear condition, placeholder Doom-like visuals, and a bottom status HUD inspired by classic Doom.
 
 ## Requirements
