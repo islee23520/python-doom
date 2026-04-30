@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Python Doom",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "python_doom",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Run Dev TUI",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/dev_shell.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

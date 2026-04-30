@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run game",
+      "type": "shell",
+      "command": "uv run python -m python_doom",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Open dev TUI",
+      "type": "shell",
+      "command": "uv run python dev_shell.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test",
+      "type": "shell",
+      "command": "uv run python tests/test_ac8_game_over.py",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compile",
+      "type": "shell",
+      "command": "uv run python -m compileall python_doom tests main.py dev_shell.py",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Headless smoke",
+      "type": "shell",
+      "command": "uv run python dev_shell.py smoke",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build wheel and sdist",
+      "type": "shell",
+      "command": "uv build",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pack app with PyInstaller",
+      "type": "shell",
+      "command": "uv run python dev_shell.py pack-app",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
