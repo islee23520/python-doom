@@ -1,0 +1,6 @@
+{
+  "include": ["python_doom", "tests", "main.py"],
+  "exclude": [".venv", "__pycache__", ".pytest_cache"],
+  "venvPath": ".",
+  "venv": ".venv"
+}

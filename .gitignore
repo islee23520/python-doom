@@ -1,0 +1,30 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+*.spec
+
+# Coverage and logs
+.coverage
+coverage.xml
+htmlcov/
+*.log
+
+# Local OS/editor noise
+.DS_Store
+Thumbs.db
