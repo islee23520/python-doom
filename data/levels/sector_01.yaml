@@ -1,0 +1,103 @@
+# =============================================================================
+# python-doom level file
+# -----------------------------------------------------------------------------
+# Sub-AC 1 of AC 4 — defines the YAML schema for room size and the wall /
+# obstacle layout. Sub-AC 3 of AC 4 extends the same file with enemy spawns
+# (positions + archetype). Sub-AC 4 of AC 4 closes the schema by adding the
+# three single-cell markers (player spawn, switch, exit) the win loop needs.
+# The schema is intentionally tile-grid based so it stays human-editable and
+# trivial to load.
+#
+# Schema
+# ------
+# schema_version : int
+#     Bumped when the level format changes incompatibly. Loaders should
+#     refuse versions they don't understand.
+#
+# name           : str
+#     Human-readable name shown in HUD / logs.
+#
+# tile_size      : int (pixels)
+#     Edge length of one tile in screen pixels. Player, enemy, and
+#     projectile sizes will scale relative to this.
+#
+# room.width     : int (tiles)
+# room.height    : int (tiles)
+#     Room extents in tiles. The renderable playfield is 320x200 px
+#     (the bottom 40 px of the 320x240 window is reserved for the HUD),
+#     so width * tile_size must be <= 320 and height * tile_size <= 200.
+#
+# legend         : map[str -> str | mapping]
+#     Maps each single-character glyph used in `tiles` to a tile kind, an
+#     enemy spawn, or a single-cell marker. Two value shapes are accepted:
+#
+#       1. A bare string naming a tile kind or marker. The MVP recognises:
+#            floor         -> walkable, no collision
+#            wall          -> blocks movement and bullets, drawn as room border
+#            obstacle      -> blocks movement and bullets, drawn as in-room cover
+#            player_spawn  -> sub-AC 4.4: where the player starts
+#            switch        -> sub-AC 4.4: must be activated to unlock the exit
+#            exit          -> sub-AC 4.4: walking onto this clears the level
+#          Marker glyphs sit on top of a floor cell so the player and
+#          bullets can move freely through them.
+#
+#       2. A mapping of the form `{kind: enemy, archetype: <name>}`. The
+#          MVP recognises three Doom-inspired archetypes (sub-AC 4.3):
+#            grunt    -> slow heavy tank/brute, high HP and heavy contact
+#                        damage (mancubus-style anchor; sub-AC 7.3)
+#            imp      -> ranged projectile thrower (imp analog)
+#            demon    -> fast melee charger (pinky analog)
+#          The cell underneath the enemy glyph is treated as floor so the
+#          enemy (and player bullets) can move freely from the spawn point.
+#
+# tiles          : list[str]
+#     The room as ASCII rows. Length must equal room.height and each row
+#     length must equal room.width. Row 0 is the top of the room.
+#     The player_spawn, switch, and exit glyphs MUST each appear exactly
+#     once in the grid.
+# =============================================================================
+
+schema_version: 1
+name: "Sector 1: Reactor Bay"
+
+tile_size: 20
+
+room:
+  width: 16    # 16 tiles * 20 px = 320 px (full screen width)
+  height: 10   # 10 tiles * 20 px = 200 px (playfield above 40 px HUD)
+
+legend:
+  ".": floor
+  "#": wall
+  "X": obstacle
+  # Enemy spawn glyphs (sub-AC 4.3). Mnemonic: g=grunt(=tank/brute),
+  # i=imp, d=demon. The grunt slot is wired to a slow, high-HP, heavy-
+  # contact-damage bruiser by sub-AC 7.3 (TankBrute) — the YAML name
+  # 'grunt' is preserved for schema continuity, see EnemyArchetype.
+  "g": { kind: enemy, archetype: grunt }
+  "i": { kind: enemy, archetype: imp }
+  "d": { kind: enemy, archetype: demon }
+  # Single-cell markers (sub-AC 4.4). Mnemonic: P=player, S=switch, E=exit.
+  "P": player_spawn
+  "S": switch
+  "E": exit
+
+# Room layout — outer ring of walls, a few obstacles for cover, an enemy
+# distribution that exercises all three archetypes, and the win-loop trio:
+#   * Player (P) spawns near the bottom-left so the room reads left-to-right.
+#   * Switch (S) is tucked behind cover on the right side: the player has
+#     to push past enemies and corner pillars to reach it.
+#   * Exit  (E) sits on the back wall, on the opposite side of the room
+#     from the spawn — once the switch is flipped the player must traverse
+#     the cleared room to reach it.
+tiles:
+  - "################"
+  - "#..g........gE.#"
+  - "#..............#"
+  - "#.i.X......X.i.#"
+  - "#..............#"
+  - "#......XX....S.#"
+  - "#..d...XX......#"
+  - "#...X......X...#"
+  - "#.P............#"
+  - "################"

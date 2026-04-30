@@ -1,0 +1,38 @@
+# =============================================================================
+# python-doom level file
+# -----------------------------------------------------------------------------
+# Packaged copy of the default MVP level. Keep this synchronized with
+# data/levels/sector_01.yaml when editing the level for source-tree runs.
+# =============================================================================
+
+schema_version: 1
+name: "Sector 1: Reactor Bay"
+
+tile_size: 20
+
+room:
+  width: 16
+  height: 10
+
+legend:
+  ".": floor
+  "#": wall
+  "X": obstacle
+  "g": { kind: enemy, archetype: grunt }
+  "i": { kind: enemy, archetype: imp }
+  "d": { kind: enemy, archetype: demon }
+  "P": player_spawn
+  "S": switch
+  "E": exit
+
+tiles:
+  - "################"
+  - "#..g........gE.#"
+  - "#..............#"
+  - "#.i.X......X.i.#"
+  - "#..............#"
+  - "#......XX....S.#"
+  - "#..d...XX......#"
+  - "#...X......X...#"
+  - "#.P............#"
+  - "################"
